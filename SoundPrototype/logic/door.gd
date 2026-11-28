@@ -51,4 +51,8 @@ func _on_body_exited(body: Node3D) -> void:
 		
 
 func play_door_footstep() -> void:
-	FmodServer.play_one_shot("event:/Door")
+		var path := "event:/Door"
+		if not FmodServer.check_event_path(path):
+			push_error("FMOD-Event nicht gefunden: " + path)
+			return
+		FmodServer.play_one_shot(path)

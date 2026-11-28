@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{40bf1606-4e4e-4a34-9aa1-529f424d26c9}">
+		<property name="assetPath">
+			<value>PhoneLINGFmod.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>3.6757291666666667</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{3bd5ca78-528c-4a83-97af-c7077d02f841}</destination>
+		</relationship>
+	</object>
+</objects>

@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="Workspace" id="{1ab026dd-a369-40e1-87b5-303b52a6559a}">
 		<property name="builtBanksOutputDirectory">
-			<value>../../../../../Desktop/HFU/Sound 1/SoundPrototype/SoundPrototype/addons/fmod/SoundBank</value>
+			<value>../SoundPrototype/addons/fmod/SoundBank</value>
 		</property>
 		<relationship name="masterEventFolder">
 			<destination>{5a269e8e-9ddf-443a-b5ca-360a98942c0b}</destination>

@@ -1,95 +1,53 @@
+extends Area3D  # bzw. Area2D
 
-extends Node3D
+@export var ring_event_path := "event:/PhoneLINGFmod"
+@export var dial_event_path := "event:/Phone_dial"
+@export var shut_event_path := "event:/ShutNew"
 
-# FMOD-Sound-Nodes
-@onready var ring_sound: FmodEventEmitter3D = $RingPos/RingSound
-@onready var pickup_sound: FmodEventEmitter3D = $RingPos/DialSound
+enum State { RINGING, DIALING, DONE }
+var state := State.RINGING
+var player_inside := false
 
-# Bereiche
-@onready var interaction_area: Area3D = $InteractArea
-
-# Hier im Inspector die InteriorArea aus dem Haus hineinziehen
-@export var interior_area: Area3D
-
-# Einstellungen
-@export_range(0.0, 1.0) var inside_volume: float = 1.0
-@export_range(0.0, 1.0) var outside_volume: float = 0.2
-
-var player_in_range: bool = false
-var player_inside: bool = false
-var is_ringing: bool = true
-var phone_used: bool = false
+var ring_event: FmodEvent
+var dial_event: FmodEvent
+var shut_event: FmodEvent
 
 
-func _ready():
-	# Interaktionssignale
-	interaction_area.body_entered.connect(_on_interaction_entered)
-	interaction_area.body_exited.connect(_on_interaction_exited)
+func _ready() -> void:
+	body_entered.connect(func(body): if body.is_in_group("player"): player_inside = true)
+	body_exited.connect(func(body): if body.is_in_group("player"): player_inside = false)
 
-	# Innen-/Außensignale
-	if interior_area:
-		interior_area.body_entered.connect(_on_interior_entered)
-		interior_area.body_exited.connect(_on_interior_exited)
+	# Event-Instanzen erstellen und den Klingelton direkt als Loop starten
+	ring_event = FmodServer.create_event_instance(ring_event_path)
+	dial_event = FmodServer.create_event_instance(dial_event_path)
+	shut_event = FmodServer.create_event_instance(shut_event_path)
 
-	# Klingeln starten
-	ring_sound.volume = outside_volume
-	ring_sound.play()
+	ring_event.start()
 
 
-func _process(_delta):
-	if player_in_range and not phone_used:
-		if Input.is_action_just_pressed("interact"):
-			pickup_phone()
+func _unhandled_input(event: InputEvent) -> void:
+	if state == State.RINGING and player_inside and event.is_action_pressed("interact"):
+		_start_dial()
 
 
-# Spieler kommt in Reichweite des Telefons
-func _on_interaction_entered(body):
-	if body.is_in_group("Player"):
-		player_in_range = true
-		print("Drücke E, um das Telefon abzunehmen")
+func _start_dial() -> void:
+	state = State.DIALING
+	# Klingeln stoppen (mit Fade-out, falls im Event eingestellt)
+	ring_event.stop(FmodServer.FMOD_STUDIO_STOP_ALLOWFADEOUT)
+	dial_event.start()
 
 
-# Spieler verlässt Reichweite
-func _on_interaction_exited(body):
-	if body.is_in_group("Player"):
-		player_in_range = false
+func _process(_delta: float) -> void:
+	if state == State.DIALING:
+		# Prüfen, ob Phone_dial fertig abgespielt wurde
+		if dial_event.get_playback_state() == FmodServer.FMOD_STUDIO_PLAYBACK_STOPPED:
+			state = State.DONE
+			shut_event.start()
 
 
-# Spieler betritt das Haus
-func _on_interior_entered(body):
-	if body.is_in_group("Player"):
-		player_inside = true
-		update_ring_volume()
-
-
-# Spieler verlässt das Haus
-func _on_interior_exited(body):
-	if body.is_in_group("Player"):
-		player_inside = false
-		update_ring_volume()
-
-
-# Lautstärke abhängig vom Aufenthaltsort
-func update_ring_volume():
-	if is_ringing:
-		if player_inside:
-			ring_sound.volume = inside_volume
-		else:
-			ring_sound.volume = outside_volume
-
-
-# Telefon wird abgenommen
-func pickup_phone():
-	if phone_used:
-		return
-
-	phone_used = true
-	is_ringing = false
-
-	# Klingeln sofort stoppen
-	ring_sound.stop()
-
-	# Abheben-Sound abspielen
-	pickup_sound.play_one_shot()
-
-	print("Telefon wurde abgenommen!")
+func _exit_tree() -> void:
+	# Aufräumen, sonst bleiben Instanzen im FMOD-System
+	for e in [ring_event, dial_event, shut_event]:
+		if e:
+			e.stop(FmodServer.FMOD_STUDIO_STOP_IMMEDIATE)
+			e.release()
