@@ -45,7 +45,7 @@ shape = SubResource("BoxShape3D_57qmd")
 [node name="RingPos" type="Node3D" parent="." unique_id=947183590]
 
 [node name="Timer" type="Timer" parent="." unique_id=1232806722]
-wait_time = 7.0
+wait_time = 7.61
 one_shot = true
 autostart = true
 
