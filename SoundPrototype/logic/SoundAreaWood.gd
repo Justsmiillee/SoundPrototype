@@ -2,6 +2,8 @@
 extends Area3D
 
 @export var step_interval: float = 0.85
+@onready var fridge: FmodEvent = FmodServer.create_event_instance("event:/Static")
+@onready var clock: FmodEvent = FmodServer.create_event_instance("event:/Clock")
 
 var player_inside: bool = false
 var player_moving: bool = false
@@ -52,14 +54,16 @@ func _process(_delta: float) -> void:
 func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group("player"):
 		player_inside = true
-
+		fridge.start()
+		clock.start()
 
 func _on_body_exited(body: Node3D) -> void:
 	if body.is_in_group("player"):
 		player_inside = false
 		player_moving = false
 		step_timer.stop()
-
+		fridge.stop(0)
+		clock.stop(0)
 
 func _on_step_timer_timeout() -> void:
 	if player_inside and player_moving:

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://ckbgwjmv4fmli"]
+
+[ext_resource type="Script" uid="uid://d4lbp2g76whpp" path="res://logic/vinyl_player.gd" id="1_a2jaw"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_rga3s"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a2jaw"]
+size = Vector3(1, 3, 3)
+
+[node name="VinylPlayer" type="Node3D" unique_id=336005694]
+script = ExtResource("1_a2jaw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=770250988]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_rga3s")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=428061673]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=216641224]
+shape = SubResource("BoxShape3D_a2jaw")

@@ -22,8 +22,6 @@ func _ready() -> void:
 	dial_event = FmodServer.create_event_instance(dial_event_path)
 	shut_event = FmodServer.create_event_instance(shut_event_path)
 
-	ring_event.start()
-
 
 func _unhandled_input(event: InputEvent) -> void:
 	if state == State.RINGING and player_inside and event.is_action_pressed("interact"):
@@ -51,3 +49,7 @@ func _exit_tree() -> void:
 		if e:
 			e.stop(FmodServer.FMOD_STUDIO_STOP_IMMEDIATE)
 			e.release()
+
+
+func _on_timer_timeout() -> void:
+	ring_event.start()

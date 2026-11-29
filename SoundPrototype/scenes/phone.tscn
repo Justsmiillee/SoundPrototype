@@ -24,9 +24,6 @@ mesh = SubResource("BoxMesh_g4v7s")
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
 shape = SubResource("BoxShape3D_g4v7s")
 
-[node name="FmodEventEmitter3D" type="FmodEventEmitter3D" parent="." unique_id=33146312]
-event_guid = "{de3a0e88-c91b-42aa-a298-ff9d4276e223}"
-
 [node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=267132438]
 transform = Transform3D(1.205, 0, 0, 0, 0.39, 0, 0, 0, 0.565, 0, 0.4946785, -0.17997736)
 
@@ -47,8 +44,9 @@ shape = SubResource("BoxShape3D_57qmd")
 
 [node name="RingPos" type="Node3D" parent="." unique_id=947183590]
 
-[node name="RingSound" type="FmodEventEmitter3D" parent="RingPos" unique_id=1977358074]
-event_guid = "{de3a0e88-c91b-42aa-a298-ff9d4276e223}"
+[node name="Timer" type="Timer" parent="." unique_id=1232806722]
+wait_time = 7.0
+one_shot = true
+autostart = true
 
-[node name="DialSOund" type="FmodEventEmitter3D" parent="RingPos" unique_id=2086269289]
-event_guid = "{a985c5e2-2ec5-4cd6-9cd4-13e3bf2103b9}"
+[connection signal="timeout" from="Timer" to="InteractArea" method="_on_timer_timeout"]

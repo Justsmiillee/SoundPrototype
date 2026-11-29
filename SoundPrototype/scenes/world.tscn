@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://dj07251ic72ro" path="res://scenes/duck.tscn" id="5_4mrxx"]
 [ext_resource type="PackedScene" uid="uid://dujki72s1madq" path="res://scenes/phone.tscn" id="6_qfnet"]
 [ext_resource type="PackedScene" uid="uid://b2nx8rmmq5wwd" path="res://scenes/THEtable.tscn" id="7_i7141"]
+[ext_resource type="PackedScene" uid="uid://ckbgwjmv4fmli" path="res://scenes/vinyl_player.tscn" id="9_7r4gi"]
+[ext_resource type="PackedScene" uid="uid://83d0fm7up235" path="res://scenes/param_zone.tscn" id="10_w7kh3"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_4flbx"]
 size = Vector3(20, 1, 20)
@@ -26,6 +28,10 @@ size = Vector3(5.2510986, 1, 15.99846)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gplkt"]
 size = Vector3(9.807373, 1, 9.818787)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4mrxx"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_w7kh3"]
 
 [node name="World" type="Node3D" unique_id=1932065375]
 
@@ -101,7 +107,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.416614, -0.21747899, -10.81
 shape = SubResource("BoxShape3D_tkpwu")
 
 [node name="FmodEventEmitter3D" type="FmodEventEmitter3D" parent="Area3d_Outdoor" unique_id=461493924]
-event_guid = "{00000000-0000-0000-0000-000000000000}"
+event_guid = "{97015380-02a1-0000-0000-000000000000}"
 
 [node name="Duck" parent="Area3d_Outdoor" unique_id=1171618250 instance=ExtResource("5_4mrxx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1, -14.736849)
@@ -114,11 +120,40 @@ script = ExtResource("4_k0juu")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.459407, 0, 3.0107079)
 shape = SubResource("BoxShape3D_gplkt")
 
-[node name="FmodEventEmitter3D" type="FmodEventEmitter3D" parent="Area3d_Indoors" unique_id=51736437]
-event_guid = "{00000000-0000-0000-0000-000000000000}"
-
 [node name="Phone" parent="." unique_id=1434766475 instance=ExtResource("6_qfnet")]
 transform = Transform3D(0.525, 0, 0, 0, 0.525, 0, 0, 0, 0.525, -1.846, 1.44, -3.057)
 
 [node name="Table" parent="." unique_id=837530627 instance=ExtResource("7_i7141")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -3)
+
+[node name="Fridge" type="Node3D" parent="." unique_id=576516565]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Fridge" unique_id=611648555]
+transform = Transform3D(1, 0, 0, 0, 3, 0, 0, 0, 1, 4.207514, 1.3559761, 5.223947)
+mesh = SubResource("BoxMesh_4mrxx")
+
+[node name="Clock" type="Node3D" parent="." unique_id=729587074]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Clock" unique_id=1371565750]
+transform = Transform3D(-1.7484556e-08, -0.1, 0, 0.4, -4.371139e-09, 0, 0, 0, 0.4, 4.8402424, 2.917259, 0)
+mesh = SubResource("CylinderMesh_w7kh3")
+
+[node name="VinylPlayer" parent="." unique_id=336005694 instance=ExtResource("9_7r4gi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5165961, 1.4774597, -2.9885802)
+
+[node name="FmodEventEmitter3D" type="FmodEventEmitter3D" parent="." unique_id=457590731]
+event_name = "event:/OutdoorMusic"
+event_guid = "{e4bc4b15-4021-4a4a-9ade-ee2f91cd9749}"
+autoplay = true
+volume = 8.0
+fmod_parameters/housecloseness/id = 1857791109526705026
+fmod_parameters/housecloseness = 0.0
+fmod_parameters/housecloseness/variant_type = 3
+
+[node name="halfway" parent="FmodEventEmitter3D" unique_id=186953052 instance=ExtResource("10_w7kh3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5266843, 0, 0.7076516)
+param_value = 0.05
+
+[node name="fully" parent="FmodEventEmitter3D" unique_id=1864916724 instance=ExtResource("10_w7kh3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05647427, 0, 0)
+param_value = 0.12

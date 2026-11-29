@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{6f37ee43-755c-486e-909e-c0672cad9c4a}">
+		<property name="name">
+			<value>housecloseness</value>
+		</property>
+		<relationship name="folder">
+			<destination>{bac3484e-da08-427c-8c6e-5ff540391902}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{5b544e3a-ca10-413e-ae83-0e4e37c13e87}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{5b544e3a-ca10-413e-ae83-0e4e37c13e87}">
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>

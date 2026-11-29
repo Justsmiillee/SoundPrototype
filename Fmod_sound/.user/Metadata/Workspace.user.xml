@@ -13,7 +13,7 @@
 			<value>Event Editor 1</value>
 		</property>
 		<property name="windowLayout">
-			<value>AAAAAQAAABwARQB2AGUAbgB0ACAARQBkAGkAdABvAHIAIAAxAAAAQgHZ0MsAAwAAAAAAAP////cAAAd/AAAD+wAAAc0AAAAnAAAF6QAAA2kAAAABAgAAAAVW/////wAAAB4AAAeAAAAD/A==</value>
+			<value>AAAAAQAAABwARQB2AGUAbgB0ACAARQBkAGkAdABvAHIAIAAxAAAAQgHZ0MsAAwAAAAAHgP////gAAAzVAAADBQAAB4AAAAAXAAAM1QAAAwUAAAABAAAAAAVWAAAHgAAAABcAAAzVAAADBQ==</value>
 		</property>
 		<relationship name="activePlatform">
 			<destination>{c59a5597-a8be-4502-88b3-56c32914f98e}</destination>
