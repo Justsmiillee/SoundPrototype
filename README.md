@@ -4,8 +4,8 @@
 # Jan:
 
 House soundscape;
-Small composed piece for the house, sounding from a record player;
-Add a reverb space to the house
+Adaptive music outside & entrance area;
+Composed piece for the house, sounding from a record player + record player trigger
 
 # Matteo:
 
