@@ -10,8 +10,9 @@ Composed piece for the house, sounding from a record player + record player trig
 # Matteo:
 
 Phone ringing;
-Phone gets destroyed;
-Suburb soundscape, single sounds: ducks, lawnmower, car sounds, garden hose, kids laughing;
+Phone dial;
+Put down Phone;
+Duck quack
 
 # Tim:
 Grass Footsteps;
