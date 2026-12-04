@@ -8,12 +8,13 @@ Small composed piece for the house;
 
 Matteo:
 Phone ringing;
- Phone gets destroyed;
-ducks;
- lawnmower;
- car sounds;
- garden hose;
- kids laughing;
+Für diesen Sound habe ich aus der Sound library von VST3 einen hohen Sound gesucht, in dem Fall aus "Ceramic". Diesen habe ich in Reaper kurz gezogen, den Pitch ein bisschen höher gestellt und in kurzen Abständen einen Ton und eine Pause eingefügt. Für den Sound, der im Anschluss ausblendet, habe ich den gleichen Sound benutzt, leiser gestellt und deutlich länger gezogen. Am Ende habe ich die Geschwindigkeit des gesamten auf das dreifache erhöht und in Fmod in einen loop gesetzt.
+
+Phone dial and close phone;
+Hierfür wurde ein Telefon-Wählsound langgezogen und nach einmal klingeln mit einem Telefonauflegen, passend für ein altes Scheibentelefon, kombiniert.
+
+duck quack;
+Hier wurde ein einfaches Entenquacken genommen, den Pitch verringert und den Sound etwas lang gezogen.
 
 Tim:
 Grass Footsteps;
