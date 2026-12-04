@@ -1,10 +1,13 @@
 Who did What
 
 Jan:
-House soundscape; 
-Small composed piece for the house;
- sounding from a record player;
- Add a reverb space to the house;
+House soundscape - consisting of 3 layers. A high-pitched electrical hum and the hum of a fridge, both achieved by pitch-shifting and editing the static from the iZotope Vinyl plugin. Additionally, the sound of an analogue clock was added. Everything is fully spatialised within the house and distance attenuated.;
+
+Small composed piece for the house - 3 voices, a tenor saxophone and piano that I downloaded as free presets, and a plucked bass that I synthesized with Vital. The piece consists of a simple walking bass on the root note and 4th/5th, with transient notes on the major 3rd. The piano mostly follows a II-V scheme with some rhythmic variation. The saxophone plays short vocal phrases.;
+
+Music sounding from a record player - The piece described above is audible when interacting with the record player. First, there is a mechanical key press, achieved by slightly editing the clock sound. Then the piece starts. The record player spinning up is achieved with a modulation envelope attached to the playback speed and volume of the track. Since most audio middleware pitch shifts by adjusting playback speed, gradually increasing the volume and pitch over ~2 seconds sounds convincing without needing any further editing.;
+
+Composed a small piece for the outside area - Consists of piano and flute tracks of different lengths, playing asynchronously. The music is tied to a parameter sheet and attached to three trigger zones. Outside the house, both instruments play at full volume. Entering the house lowers the piano volume and fades the flute track out entirely. Approaching the record player fades out the piano as well to avoid overlap with its track. All parameter changes are tied to a seek to avoid jumps in the track.
 
 Matteo:
 Phone ringing;
